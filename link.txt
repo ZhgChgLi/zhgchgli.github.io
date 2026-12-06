@@ -1,14 +1,14 @@
 # LinkTest report
-Generated: 2026-10-25T03:44:18Z
-Commit:    170f7ddd56912e41155951790879436cef27ce67
-Source:    workflow 40159189411
+Generated: 2026-12-06T06:56:14Z
+Commit:    fcbc3bb745b3d2174de486a95cc06ef0eac017df
+Source:    workflow 47620153325
 
 Running 3 checks (Scripts, Links, Images) in ["_site"] on *.html files...
 
 
-Checking 761 internal links
+Checking 764 internal links
 Checking internal link hashes in 1 file
-Ran on 1053 files!
+Ran on 1059 files!
 
 
 HTML-Proofer finished successfully.
