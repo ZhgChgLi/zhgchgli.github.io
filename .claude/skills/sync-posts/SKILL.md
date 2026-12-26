@@ -1,109 +1,142 @@
 ---
 name: sync-posts
-description: Sync the latest Medium posts into the site and translate only new or changed posts into en / jp / ko (plus zh-cn, SEO/FAQ data), then commit and push. Use when the user asks to 更新最新文章、同步 Medium、跑翻譯、補翻譯, or to publish new posts.
+description: Run the original ZMediumToMarkdown GitHub Actions CI/CD locally. It fetches the latest Medium posts, then runs photo optimization, the typo check, SEO/AIO, and translation (en/jp/ko only for new or changed posts, plus zh-cn), then unify-tags. It commits "Update fetched posts.", pushes, and opens the typo issue. Use when the user asks to 更新最新文章、同步 Medium、跑翻譯、補翻譯, or to publish new posts.
 ---
 
-# Sync Medium posts + translate what changed
+# Sync posts: the old GitHub Actions pipeline, run locally
 
-GitHub Actions no longer fetches or translates (the workflow lives in
-`.github/workflows-disabled/`). It only refreshes stats and rebuilds. All
-content work runs locally with this procedure.
+This procedure reproduces `.github/workflows-disabled/ZMediumToMarkdown.yml`
+step for step. That workflow no longer runs on GitHub: Actions now only refreshes
+stats and deploys. Keep the steps, their order and their outputs the same. When
+the workflow file changes, update this skill to match.
 
 ## Hard rules
 
-- **Never commit, print or cat `.env`.** To check a key exists:
-  `grep -c "^CLAUDE_API_KEY=" .env`. `.env` is gitignored; keep it that way.
-- Never `--force` a full re-translation unless the user asks: it costs about $70
-  for all three languages.
-- Commit and push only what this run produced: posts, assets, and `assets/data/*`.
+- **Never commit, print or cat `.env`.** To check a key exists, run
+  `grep -c "^CLAUDE_API_KEY=" .env`.
+- Never run `translator.py --force` over every post unless the user asks for it.
+  That costs about $70 for all three languages.
+- Don't fix typos in zh-tw posts locally. Medium is the source of truth: the
+  next fetch overwrites the file. Report typos through the issue in step 14
+  instead.
 
-## 1. Preflight
+## Preflight
 
 ```bash
 grep -cE "^(MEDIUM_COOKIE_UID|MEDIUM_COOKIE_SID|CLAUDE_API_KEY|OPENAI_API_KEY)=" .env   # expect 4
-git status -sb | head -3      # start from a clean, up-to-date main
-git pull --ff-only
+git status -sb | head -3 && git pull --ff-only     # start clean, on main
+rm -f .typo-report.json
 ```
 
-## 2. Fetch + translate (one command)
+## Steps 1–12: `bin/zmtm-local`
+
+Run it in the background; it takes several minutes. It covers these workflow
+steps, in order:
+
+| # | Workflow step | What `bin/zmtm-local` runs |
+|---|---|---|
+| 1 | Install ZMediumToMarkdown | checks gem ≥ 4 on rbenv Ruby ≥ 3.2 |
+| 2 | Stage zh-tw posts into `_posts/` | copies `L10n/posts/zh-tw/zmediumtomarkdown/` |
+| 3 | Update unlisted posts | `-p` for each line of `unlist.txt` |
+| 4 | Fetch latest posts | `-u zhgchgli` |
+| 5 | Move fetched posts back | `_posts/…` → `L10n/posts/zh-tw/…` |
+| 6 | Optimize photos | `optimize_photos.py` |
+| 7 | Typo & duplicate-character check (zh-tw) | `typo_checker.py --files <changed zh-tw>` → `.typo-report.json` |
+| 8 | Generate SEO metadata | `seo_maker.py` |
+| 9 | Generate AIO FAQ metadata | `aio_maker.py` |
+| 10 | Translate (en, jp, ko, zh-cn) and unify tags | `translator.py en/jp/ko`, `translator_cn.py`, `bin/unify-tags`, then `sync_pins.py` |
+| 11 | SEO metadata (en, jp, ko) | `seo_maker.py en/jp/ko` |
+| 12 | AIO FAQ metadata (en, jp, ko) | `aio_maker.py en/jp/ko` |
 
 ```bash
-bin/zmtm-local            # add --no-ai to fetch only
+bin/zmtm-local > /tmp/zmtm-run.log 2>&1      # run_in_background
 ```
 
-It runs these steps:
-
-1. Fetches Medium (`unlist.txt` plus the user feed) into `L10n/posts/zh-tw/zmediumtomarkdown/`.
-2. Optimizes photos.
-3. Runs a typo check on changed posts.
-4. Generates zh-tw SEO/AIO data.
-5. Runs `translator.py en|jp|ko`.
-6. Runs zh-cn conversion (`translator_cn.py`).
-7. Runs `bin/unify-tags`.
-8. Generates en/jp/ko SEO/AIO data.
-
-How the translator picks posts: by default it only translates a post that is
-**new** (no destination file) or whose **zh-tw body, title or description
-changed**. This uses `content_hash` in `tools/translators/cache/<lang>/…json`.
-A changed post re-sends only its edited segments. Everything else prints
+`translator.py` translates only new posts, plus posts whose zh-tw body, title or
+description changed (`content_hash` in `tools/translators/cache/`). A changed
+post re-sends only its edited segments. Every other post prints
 `⏭ <lang>: N post(s) up to date`.
 
-Run it in the background; long travel posts take minutes. To translate
-something specific:
+`sync_pins.py` was not in the workflow. `pin` comes from Medium's pinned
+stories but only lands in zh-tw, so this step copies it to every language.
+
+### Check the run before committing
+
+- `✗ Missing env` / `✗ ZMediumToMarkdown >= 4 required`: fix it and re-run.
+- `⚠ wrote … untranslated: N`: grep the `✗ kept untranslated` lines. If the
+  validator is wrong (a false positive), fix
+  `tools/translators/md_segments.py` and run
+  `translator.py <lang> <slug> --force`. Only the failed segments call the API.
+- `✗ task error … refusal`: re-run that slug in realtime.
+- Report the cost from each `usage … ≈ $X` line.
+- `bin/unify-tags` fails with `rbenv: version '3.1.3' is not installed`: run
+  `RBENV_VERSION=3.2.11 ./bin/unify-tags`, then run `sync_pins.py` and steps 11–12
+  by hand.
+
+## Step 13: Commit and push fetched posts
+
+This is the same commit the workflow made: `L10n` and `assets`, message
+`Update fetched posts.`, then rebase onto main and push. Also add
+`tools/translators/cache`, because the translator's change detection depends on it.
 
 ```bash
-P=tools/translators/.venv/bin/python
-$P tools/translators/translator.py en,jp,ko <slug> --force     # one post, reuses cached segments
-$P tools/translators/howto_maker.py ko                          # HowTo data (not in zmtm-local)
+git add L10n assets tools/translators/cache
+git diff --cached --quiet && echo "no changes to commit"
+git commit -m "Update fetched posts."
+git pull --rebase --autostash origin main
+GIT_SSH_COMMAND="ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=20" git push origin HEAD:main
 ```
 
-Many posts at once (about 10 or more), when the user isn't in a hurry: use
-`--batch tools/translators/.batch-run` for half price. Batch mode has no refusal
-fallback. A post refused with `cyber` has to be re-run in realtime, without
-`--batch`.
+Some travel posts carry 1 GB of images or more (`du -sh assets/<slug>`), and a
+push that size dies with `Broken pipe`. Commit and push those images first in
+chunks of about 120 MB, each commit message marked `[skip ci]`. Then make the
+`Update fetched posts.` commit with everything else.
 
-## 3. Check the output
-
-- Read the run log for these lines:
-  - `⚠ wrote … untranslated: N`: a segment was left in Chinese. Grep the
-    `✗ kept untranslated` lines. If the cause is a validator false positive,
-    fix `tools/translators/md_segments.py` and re-run that slug with `--force`.
-    Only the failed segments call the API.
-  - `✗ task error … refusal`: re-run that slug in realtime.
-- Report the `usage … ≈ $X` cost line to the user.
-- Spot-check that the new post's en/jp/ko front matter has a title, categories
-  and tags.
-- Optional local build: `RBENV_VERSION=3.2.11 bin/lang <lang> build -d /tmp/site-<lang>`.
-
-## 4. Commit + push
-
-New travel posts can carry 1 GB or more of images, and a single push of that
-size dies with `Broken pipe`. Push the images in chunks of about 120 MB first,
-each commit marked `[skip ci]`. Then push the posts and data in one final
-commit, which triggers the deploy:
+The push triggers `pages.yml`. That workflow deploys zh-tw and dispatches the
+shell repos in `vars.SHELL_REPOS` (en, zh-hans, jp, ko). Confirm the result:
 
 ```bash
-export GIT_SSH_COMMAND="ssh -o ServerAliveInterval=15 -o ServerAliveCountMax=20"
-du -sh assets/<new-slug>       # small (< ~150 MB)? a single commit is fine
+gh run list --workflow pages.yml --limit 1
+curl -s https://zhgchg.li/feed.xml | grep -m3 "<title"
 ```
 
-The final commit holds:
-- `L10n/posts/*/` (zh-tw, zh-cn, en, jp, ko)
-- `assets/data/` (seo/aio/howto/photos.json)
-- `tools/translators/cache/`
+## Step 14: Open issue for typo / sentence findings
 
-Afterwards:
-- Watch `gh run list --workflow pages.yml --limit 1` until it succeeds.
-- Confirm the post is live: `curl -s https://zhgchg.li/feed.xml | grep "<title"`.
-- The shell repos in `vars.SHELL_REPOS` (en, zh-cn, jp, ko) rebuild
-  automatically after the main deploy.
+The workflow ran this step even when an earlier step failed (`if: always()`).
+Skip it when `.typo-report.json` is missing or reports 0 issues. Otherwise
+build the same title and body the workflow used:
+
+```bash
+issue_count=$(jq '[.files[].issues | length] | add // 0' .typo-report.json)
+file_count=$(jq '.files | length' .typo-report.json)
+if [[ "$issue_count" -gt 0 ]]; then
+  title="[typo-checker] $(date -u +%Y-%m-%d): ${file_count} 個檔案 / ${issue_count} 處待 review"
+  {
+    echo "本次 ZMediumToMarkdown 排程在 zh-tw 文章中偵測到下列校對問題，**未自動修改原文**，請 review 後手動處理。"
+    echo
+    jq -r '.files[] | "## " + .file,
+      (.issues[] | "- **[" + (.type // "?") + "]** `" + (.quote // "") + "`"
+        + (if (.suggestion // "") != "" then " → `" + .suggestion + "`" else "" end)
+        + (if (.reason // "") != "" then " — " + .reason else "" end)), ""' .typo-report.json
+    echo; echo "---"; echo
+    echo "若有誤判請忽略，並在此 issue 留言以便調整 \`tools/translators/typo_checker.py\` prompt。"
+    echo; echo "🔁 Local run: /sync-posts ($(git rev-parse --short HEAD))"
+  } > .typo-report.body.md
+  gh issue create -R ZhgChgLi/zhgchgli.github.io -t "$title" -F .typo-report.body.md -l typo-checker \
+    || gh issue create -R ZhgChgLi/zhgchgli.github.io -t "$title" -F .typo-report.body.md
+fi
+```
+
+Fix the typos on Medium. The next sync brings the corrections in.
 
 ## Known gotchas
 
-- Run ZMediumToMarkdown on rbenv Ruby 3.2.11 or newer; `bin/zmtm-local` picks it.
-  Jekyll keeps the repo's own Ruby.
-- Cloudflare blocks medium.com requests; `tools/zmtm/browser_request.rb` falls
-  back to headless Chrome, so Chrome must be installed.
+- Cloudflare blocks requests to medium.com. `tools/zmtm/browser_request.rb`
+  falls back to headless Chrome, so Google Chrome must be installed.
 - A 403 on a third-party og:image (kkday and similar) is only a warning. The
   post still converts.
-- Translator model: Sonnet 5.5 at effort low. Haiku was tried and rejected.
+- Translator model: Sonnet 5.5 at effort low (`TRANSLATOR_MODEL` /
+  `TRANSLATOR_EFFORT` override it). Haiku was tested and rejected.
+- Bulk re-translation (about 10+ posts) when time isn't pressing: use
+  `translator.py en,jp,ko --batch tools/translators/.batch-run` for half price.
+  Batch mode has no refusal fallback.
