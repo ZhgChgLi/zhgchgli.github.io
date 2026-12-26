@@ -101,7 +101,22 @@ When one does come up:
   Xiao AI post). Otherwise re-run that slug.
 - **`pin` mismatch:** run `sync_pins.py`.
 
-**2. Read the new or changed posts.** Read them yourself, starting with the
+**2. Claude content review of the new or changed posts** (about $0.5 per post, Batches):
+
+```bash
+P=tools/translators/.venv/bin/python
+$P tools/translators/review_llm.py <slug> [<slug>…]     # flags problems by line → .review-run/report.md
+$P tools/translators/review_llm.py --verify medium      # re-checks each flag at high effort, applies confirmed fixes
+```
+
+`--verify` writes confirmed fixes into the translation cache and re-renders only
+the post body. Front matter is left alone, because the translated title is the
+post's URL. The first-pass reviewer gets many things wrong, so never apply
+`report.md` directly: always go through `--verify`.
+`.review-run/verify.md` lists what was fixed and the **errors in the zh-tw source**.
+Report those to the user to fix on Medium.
+
+**3. Read the new or changed posts.** Read them yourself, starting with the
 post(s) this sync added. For each language, look at the title, description,
 headings and a few body sections next to the zh-tw source, and check:
 - **Facts:** names, numbers, dates, prices, currencies and units match the
