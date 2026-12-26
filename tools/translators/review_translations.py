@@ -85,6 +85,9 @@ def review(dst):
                 fence = None
         in_code = fence is not None
         px, py = PREFIX.match(x).group(1), PREFIX.match(y).group(1)
+        if in_code:
+            # Markdown doesn't apply inside a code block: only indentation shows.
+            px, py = re.match(r"^[ \t]*", x).group(0), re.match(r"^[ \t]*", y).group(0)
         if px != py or (x.strip() == "") != (y.strip() == ""):
             # "## 一、標題" → "## 1. Title": a Chinese numeral turned into a digit on a
             # heading. Still the same heading — note it, don't fail.

@@ -293,7 +293,7 @@
     "選擇 Estimate (a.k.a Scrum story point 或預計投入的資源)，Estimate 可在 Settings 中調整、新增；不過目前限制只能啟用一個 Estimate 欄位並且 Estimate Value 只能設定 6 個。(官方 Roadmap 寫 2024Q2 會改進此功能)": "추정치(Estimate)를 선택합니다 (스크럼(Scrum)의 스토리 포인트 또는 투입 예정 리소스라고 보면 됩니다). 추정치(Estimate)는 Settings에서 조정하거나 추가할 수 있지만, 현재는 추정치(Estimate) 필드를 하나만 활성화할 수 있고 Estimate Value도 6개까지만 설정할 수 있습니다. (공식 로드맵에는 2024Q2에 이 기능을 개선한다고 적혀 있습니다)",
     "選擇 Issue State，State 可在 Settings 中調整、新增：": "이슈 상태(State)를 선택합니다. 상태(State)는 Settings에서 조정하거나 추가할 수 있습니다:",
     "選擇 Labels (a.k.a Tag 功能)": "라벨(Labels)을 선택합니다 (태그 기능이라고 보면 됩니다)",
-    "選擇 Modules，可以加入多個 Modules，例如： ⟦c1⟧ , ⟦c2⟧ …(設定稍後介紹)": "모듈(Modules)을 선택하며, 여러 모듈(Modules)을 추가할 수 있습니다. 예: ⟦c1⟧, ⟦c2⟧ … (설정은 뒤에서 소개합니다)",
+    "選擇 Modules，可以加入多個 Modules，例如： ⟦c1⟧ , ⟦c2⟧ …(設定稍後介紹)": "모듈(Modules)을 선택하며, 여러 모듈(Modules)을 추가할 수 있어요. 예: ⟦c1⟧, ⟦c2⟧ … (설정은 뒤에서 소개해요)",
     "選擇 Priority，不同 Priority 有不同高亮樣式 (目前無法客製化 Priority)": "우선순위(Priority)를 선택하며, 우선순위마다 강조 스타일이 다릅니다 (현재는 우선순위를 커스터마이징할 수 없습니다)",
     "選擇 Start Date, Due Date… (目前不支援到準確時間、不支援 Repeated Issue)": "Start Date, Due Date 등을 선택합니다 (현재는 정확한 시각을 지원하지 않으며, 반복 이슈(Repeated Issue)도 지원하지 않습니다)",
     "還有即將到來的 Cycle、已完成的 Cycle": "예정된 사이클(Cycles)과 완료된 사이클(Cycles)도 볼 수 있습니다",
