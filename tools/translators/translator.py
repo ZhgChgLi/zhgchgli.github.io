@@ -863,7 +863,7 @@ def process_file(filename, src_dir, dst_dir, profile, api_key, target, sub, forc
         )
     except Pending:
         return "pending"
-    body = mds.render(items)
+    body = mds.align_lines(post.content, mds.render(items))
 
     post.content = body
     post["title"] = seo.get("title") or post.get("title", "")

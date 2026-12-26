@@ -1,6 +1,6 @@
 ---
 name: sync-posts
-description: Run the original ZMediumToMarkdown GitHub Actions CI/CD locally. It fetches the latest Medium posts, then runs photo optimization, the typo check, SEO/AIO, and translation (en/jp/ko only for new or changed posts, plus zh-cn), then unify-tags. It commits "Update fetched posts.", pushes, and opens the typo issue. Use when the user asks to 更新最新文章、同步 Medium、跑翻譯、補翻譯, or to publish new posts.
+description: Run the original ZMediumToMarkdown GitHub Actions CI/CD locally. It fetches the latest Medium posts, then runs photo optimization, the typo check, SEO/AIO, and translation (en/jp/ko only for new or changed posts, plus zh-cn), then unify-tags. It reviews the translations, commits "Update fetched posts.", pushes, and opens the typo issue. Use when the user asks to 更新最新文章、同步 Medium、跑翻譯、補翻譯, or to publish new posts.
 ---
 
 # Sync posts: the old GitHub Actions pipeline, run locally
@@ -72,6 +72,57 @@ stories but only lands in zh-tw, so this step copies it to every language.
 - `bin/unify-tags` fails with `rbenv: version '3.1.3' is not installed`: run
   `RBENV_VERSION=3.2.11 ./bin/unify-tags`, then run `sync_pins.py` and steps 11–12
   by hand.
+
+## Review the translations (before step 13)
+
+This step is new; the old workflow committed translations without reviewing
+them. Don't commit until it passes.
+
+**1. Mechanical check.** Run it on every en/jp/ko post that differs from HEAD:
+
+```bash
+tools/translators/.venv/bin/python tools/translators/review_translations.py
+```
+
+It compares each translation to its zh-tw source and checks:
+- line count and each line's markdown prefix (heading, list, quote level, indent);
+- link and image URLs;
+- leftover Chinese, and Japanese kana inside a Korean post;
+- empty front matter, and `pin` mismatches.
+
+`translator.py` already repairs indentation drift and paragraphs that start with
+"4. " or "+ " (`md_segments.align_lines`), so structural failures here are rare.
+When one does come up:
+- **Prefix or line count:** re-run `translator.py <lang> <slug> --force`. It
+  reuses cached segments and re-sends only the broken ones.
+- **Leftover Han:** judge each case. Leave it when it is a proper noun quoted
+  on purpose (a YouTube channel, shop or app name), a Japanese station or
+  product name, or the very word the post is discussing (e.g. 「出门」 in the
+  Xiao AI post). Otherwise re-run that slug.
+- **`pin` mismatch:** run `sync_pins.py`.
+
+**2. Read the new or changed posts.** Read them yourself, starting with the
+post(s) this sync added. For each language, look at the title, description,
+headings and a few body sections next to the zh-tw source, and check:
+- **Facts:** names, numbers, dates, prices, currencies and units match the
+  source (e.g. NT$ stays NT$, 9 天 8 夜 → 8泊9日 in jp). Nothing is invented
+  or dropped.
+- **Products and places:** they are rendered as what they really are, not
+  translated literally (哈密瓜冰結 is the Kirin chu-hi; Japanese place names
+  use their local spelling).
+- **One clean final text:** no self-corrections ("…ではなく…", "아니,
+  …") and no translator notes.
+- **Register:** jp is です/ます with full-width punctuation; ko is 해요체 with
+  no Han or kana; en is natural, not word-for-word.
+- **Front matter:** title and description read like headlines, and the
+  categories match the site's existing category names.
+
+Fix a bad segment by re-running the slug (`--force`, which reuses the cache).
+For a whole post that reads badly, use `--force --no-cache`. Never hand-edit
+the en/jp/ko files: the next run of the slug overwrites manual edits.
+
+In the final summary, list each post you reviewed, what you fixed, and any
+Han you deliberately left in place.
 
 ## Step 13: Commit and push fetched posts
 

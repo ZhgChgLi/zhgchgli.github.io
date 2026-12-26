@@ -285,6 +285,55 @@ def repair(seg, out):
     return _CMASK_LOOSE.sub(lambda m: f"⟦c{int(m.group(1))}⟧", out)
 
 
+_LEAD = re.compile(r"^[ \t]*")
+_MARK = re.compile(r"^((?:#+ |[-*+] |\d+\. |> )*)")
+_STRAY_LIST = re.compile(r"^(\d{1,9})\. |^([-+*]) ")
+
+
+def align_lines(src_body, dst_body):
+    """File-level guard after rendering: a translated line must keep its source
+    line's structure. Two drifts the per-segment checks let through:
+      - indentation changed ("  - x" → "    - x"), which re-nests the list;
+      - a paragraph that now *starts* with "4. " or "+ " because of word order
+        ("點擊 4. 取得的連結" → "4. で取得した…"), which Markdown renders as a list.
+    Returns dst_body with those lines fixed; anything else is left alone."""
+    a, b = src_body.split("\n"), dst_body.split("\n")
+    if len(a) != len(b):
+        return dst_body
+    fence = None   # the open fence ("```", "~~~~", …) while inside a code block
+    for i, (x, y) in enumerate(zip(a, b)):
+        fm = _CODE_FENCE_LINE.match(x)
+        if fm:
+            mark = re.match(r"\s*(`{3,}|~{3,})", x).group(1)
+            if fence is None:
+                fence = mark
+            # CommonMark: only a bare fence of the same kind, at least as long,
+            # closes the block; "```swift" inside a block is content.
+            elif mark[0] == fence[0] and len(mark) >= len(fence) and not x.strip()[len(mark):].strip():
+                fence = None
+            continue
+        if not y.strip() or x == y:
+            continue
+        lx, ly = _LEAD.match(x).group(0), _LEAD.match(y).group(0)
+        if lx != ly and _MARK.match(x[len(lx):]).group(1) == _MARK.match(y[len(ly):]).group(1):
+            y = lx + y[len(ly):]   # also inside code blocks: prose in a prompt sample keeps its indent
+        if fence is not None:
+            b[i] = y
+            continue
+        mx = _MARK.match(x[len(lx):]).group(1)
+        rest = y[len(lx) + len(mx):] if y.startswith(lx + mx) else None
+        if rest is not None and not _STRAY_LIST.match(x[len(lx) + len(mx):]):
+            m = _STRAY_LIST.match(rest)
+            if m:
+                esc = (m.group(1) + "\\. ") if m.group(1) else ("\\" + m.group(2) + " ")
+                y = lx + mx + esc + rest[m.end():]
+        b[i] = y
+    return "\n".join(b)
+
+
+_CODE_FENCE_LINE = re.compile(r"^\s*(```|~~~)")
+
+
 def validate(seg, out, forbid_han=False, forbid_chars=None):
     """Check a translated body against its source. Returns (hard, soft) problem
     lists — hard problems would corrupt the page, soft ones merit one retry."""
