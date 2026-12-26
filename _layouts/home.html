@@ -47,9 +47,15 @@ layout: default
     </div>
     <span class="head-r">{{ t.home.pinned_picks_label }} · {{ pinned_posts.size | prepend: '0' | slice: -2, 2 }}</span>
   </div>
+  {% comment %} Two per row; with an odd count the last three share one row
+     (5 → 2 + 3, 3 → 3, 7 → 2 + 2 + 3) so no card is left alone. {% endcomment %}
+  {% assign pinned_odd = pinned_posts.size | modulo: 2 %}
+  {% assign trio_from = pinned_posts.size | minus: 3 %}
   <div class="pinned-grid">
     {% for p in pinned_posts %}
-      <a class="pinned-card" href="{{ p.url | relative_url }}">
+      {% assign trio = false %}
+      {% if pinned_odd == 1 and pinned_posts.size > 1 and forloop.index0 >= trio_from %}{% assign trio = true %}{% endif %}
+      <a class="pinned-card{% if trio %} is-trio{% elsif pinned_posts.size == 1 %} is-solo{% endif %}" href="{{ p.url | relative_url }}">
         <div class="cover">
           {% if p.image.path %}
             <img src="{{ p.image.path | relative_url }}" alt="" loading="lazy" decoding="async"

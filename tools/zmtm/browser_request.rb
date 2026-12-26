@@ -130,3 +130,21 @@ module ZMTMBrowserRequest
 end
 
 Request.singleton_class.prepend(ZMTMBrowserRequest)
+
+# og:image lookups hit arbitrary third-party sites (mixtape / iframe link
+# cards). When one of those sits behind its own Cloudflare bot wall (e.g.
+# kkday.com), the gem mistakes the 403 for a Medium block and aborts the
+# whole post. The image is optional: drop it and fall back to the plain
+# link text instead.
+module ZMTMSafeOGImage
+    def fetchOGImage(url)
+        super
+    rescue Request::CloudflareBlockedError => e
+        raise if ZMTMBrowserRequest.mediumURL?(url)
+        $stderr.puts "⚠  og:image skipped (HTTP #{e.http_code}): #{url}"
+        ""
+    end
+end
+
+require 'Helper'
+Helper.singleton_class.prepend(ZMTMSafeOGImage)

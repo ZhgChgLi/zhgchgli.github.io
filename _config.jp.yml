@@ -1,5 +1,6 @@
 # Overlay for the Japanese site.
 lang: ja
+locale: ja_JP
 url: https://jp.zhgchg.li
 
 i18n:

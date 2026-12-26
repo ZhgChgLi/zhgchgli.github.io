@@ -1,5 +1,6 @@
 # Overlay for the English site.
 lang: en
+locale: en_US
 url: https://en.zhgchg.li
 
 i18n:

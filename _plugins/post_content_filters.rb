@@ -24,6 +24,9 @@ module ZhgChgLi
       # Japanese
       %r{^[ \t]*[*_]*ご質問[^\n]*?(?:連絡|お問い合わせ)[^\n]*\n?}u,
       %r{^[ \t]*[*_]*お気軽に[^\n]*?(?:連絡|お問い合わせ)[^\n]*\n?}u,
+      # Korean
+      %r{^[ \t]*[*_]*궁금한 점[^\n]*?(?:연락|문의)[^\n]*\n?}u,
+      %r{^[ \t]*[*_]*(?:질문|문의)[^\n]*?(?:연락|문의)[^\n]*\n?}u,
     ].freeze
 
     # ZMediumToMarkdown adds a footer credit on every imported post.

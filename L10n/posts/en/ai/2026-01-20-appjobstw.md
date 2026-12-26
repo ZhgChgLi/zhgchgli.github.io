@@ -2,15 +2,14 @@
 author: AI
 categories:
 - tools
-date: 2026-01-20 12:00:00.000000000 +08:00
-description: Receive free daily job notifications for iOS, Android, and Flutter roles
-  directly on Telegram, sourced from top platforms like 104, 1111, Cake, LinkedIn,
-  and Yourator. Sorted by date, salary, and keywords, delivered between 00:00–01:00,
-  with messages kept for 30 days to save you time and help you never miss new openings.
+date: 2026-01-20T12:00:00.000+0800
+description: Mobile developers can get iOS, Android and Flutter job alerts from 104,
+  1111, Cake, LinkedIn and Yourator in a free public Telegram channel every day, sorted
+  by update date and salary.
 hidden: true
 image:
-  path: "/assets/ai/appjobstw/hero.jpg"
-last_modified_at: 2026-01-20 12:00:00.000000000 +08:00
+  path: /assets/ai/appjobstw/hero.jpg
+last_modified_at: 2026-01-20T12:00:00.000+0800
 render_with_liquid: false
 tags:
 - ai-posts
@@ -18,147 +17,120 @@ tags:
 - android-jobs
 - flutter-jobs
 - telegram
-- taiwan-jobs
-- app-engineer
+- jobs-in-taiwan
+- app-developer
 - app-jobs
 - remote-work
 - ios
 - android
 - flutter
 - software-engineer
-- job-seeking
+- job-hunting
 - english
 - ai-translation
-title: Daily Automated Job Alerts for iOS, Android, Flutter｜Stay Updated on Latest
-  Opportunities
+title: 'iOS/Android/Flutter Job Alerts on Telegram: Free Daily Postings for Mobile
+  Developers'
 ---
-### iOS/Android/Flutter Daily Auto Job Notifications (Telegram Public Free Channel), Helping You Catch the Latest Job Opportunities
 
-Opening 104, 1111, LinkedIn, and Yourator daily to manually filter iOS, Android, and Flutter developer jobs is time-consuming and easy to miss new opportunities.  
-This free Telegram notification channel automatically organizes the latest jobs for mobile developers and sends a sorted list by "update date, salary, and keywords" to your phone every day between 00:00 and 01:00. Messages are kept for 30 days, so you won't miss great jobs even while you sleep.
+### Daily Automatic iOS/Android/Flutter Job Alerts (Free Public Telegram Channel) to Help You Catch the Latest Openings
 
-![Telegram daily job alerts for mobile developers](/assets/ai/appjobstw/hero.jpg)
+Every day you open 104, 1111, LinkedIn, and Yourator and filter for iOS, Android, and Flutter Engineer openings by hand. It takes time, and you can easily miss new ones.
+This free public Telegram channel does it for you. It collects the latest jobs for mobile developers, sorts them by updated date, salary, and keywords, and sends the list to your phone every day between 00:00 and 01:00. Messages are kept for 30 days, so you don't miss a good opening even while you sleep.
 
-## One-Click Subscription: Join Three Dedicated Channels Directly
+![Sample of the daily Telegram job alerts for mobile developers](/assets/ai/appjobstw/hero.jpg)
 
-- iOS Job Notification Channel: [@iosjobstw](https://t.me/iosjobstw){:target="_blank"}
+## Subscribe in One Tap: Join the Three Dedicated Channels
 
-- Android Job Notification Channel: [@androidjobstw](https://t.me/androidjobstw){:target="_blank"}
+- iOS job alerts channel: [@iosjobstw](https://t.me/iosjobstw){:target="_blank"}
+- Android job alerts channel: [@androidjobstw](https://t.me/androidjobstw){:target="_blank"}
+- Flutter job alerts channel: [@flutterjobstw](https://t.me/flutterjobstw){:target="_blank"}
 
-- Flutter Job Notification Channel: [@flutterjobstw](https://t.me/flutterjobstw){:target="_blank"}
+Pin the channels you care about in your chat list, then turn on notifications or choose "mute but keep the unread badge." Every morning you can quickly scan the latest iOS, Android, and Flutter job postings.
 
-It is recommended to pin the Channels you follow in your chat list, enable notifications, or set them to "mute but keep badge count." This way, you can quickly browse the latest iOS, Android, and Flutter job openings every morning.
+## Rules and How It Works
 
-## Rules and Operation Methods
+1. **Filter rules**: The job posting was added or updated on **YYYY-MM-DD**, and either its "job category is iOS/Android/Flutter Engineer" or its "content contains an iOS/Android/Flutter keyword."  
+2. **🆕 tag**: Job postings that first appeared in the last **90 days** get a 🆕. No salary info means it is negotiable or not disclosed on the original site.  
+3. **Posting time**: Messages go out between **00:00 and 01:00** every day (the time differs by channel). Messages are kept for only **30 days**.  
+4. **Sorting**: Postings are sorted by newest first, then higher salary first, then content containing the job keywords. This lets you see the newest and best-paying ones first.  
+5. **Supported platforms**: [104 Job Bank](https://www.104.com.tw/){:target="_blank"}, [1111 Job Bank](https://www.1111.com.tw/){:target="_blank"}, [Cake (CakeResume)](https://www.cake.me/jobs){:target="_blank"}, [LinkedIn Jobs](https://www.linkedin.com/jobs/){:target="_blank"}, [Yourator](https://www.yourator.co/){:target="_blank"}.  
 
-1. **Filter Criteria**: Jobs added or updated on **YYYY-MM-DD**, with "Job category as iOS/Android/Flutter Engineer" or "Job description containing iOS/Android/Flutter keywords."
-
-2. **🆕 Tag**: Jobs posted within the last **90 days** are marked with 🆕. No salary info means it is negotiable or not disclosed on the original site.
-
-3. **Push Notification Time**: Sent daily between **00:00–01:00** (times vary by channel), messages are kept for **30 days** only.
-
-4. **Sorting Logic**: Sorted by "newest to oldest job postings, highest to lowest salary, and inclusion of job-related keywords," making it easy to view the latest and best-paid options first.
-
-5. **Platforms Included**: [104 Job Bank](https://www.104.com.tw/){:target="_blank"}, [1111 Job Bank](https://www.1111.com.tw/){:target="_blank"}, [Cake (CakeResume)](https://www.cake.me/jobs){:target="_blank"}, [LinkedIn Jobs](https://www.linkedin.com/jobs/){:target="_blank"}, [Yourator](https://www.yourator.co/){:target="_blank"}.
-
-## What Does the Daily Message Look Like? (Notification Example)
+## What Does the Daily Message Look Like? (Sample Alert)
 
 ```
-⭐ 2026-01-20 (Tue) - Taipei & New Taipei - iOS Updated X Job Openings ⭐
+⭐ 2026-01-20(Tue) - Taipei & New Taipei - iOS updated X job postings ⭐
 1. [104] XXX Co., Ltd.
-   Position: iOS Staff Engineer
+   Job: iOS Staff Engineer
    Salary: NT$1,500,000 ~ $2,000,000
 2. [Cake] XXX Co., Ltd.
-   Position: iOS Engineer
-   Salary: NT$50,000 and above
+   Job: iOS Engineer
+   Salary: NT$50,000 and up
 ...
 ---
 Notes:
 ...
 ```
 
-Key Points:
+Key points:
+- The title shows the date, region, and number of platforms, so you can quickly tell whether today is a big day for iOS/Android/Flutter jobs.
+- Each entry lists the platform, company, job title, and salary range. Open the original link to read the full description.
+- 🆕 means the posting appeared within the last 90 days, so apply to these first. A blank salary means it is not disclosed on the original site or is negotiable.
 
-- The title includes the date, region, and number of platforms to help you quickly determine if there is a big surge of iOS/Android/Flutter job openings today.
 
-- Each listing includes the platform, company, job title, and salary range. Click the original link to see the full description.
+## Why Do Mobile Developers Need These Telegram Job Alerts?
 
-- 🆕 indicates the job was posted within the last 90 days and is recommended for priority application; a blank salary means it is not disclosed or negotiable on the original site.
+- **Focused on iOS/Android/Flutter jobs**  
+- **Fixed time, clean and easy to read**: Messages arrive daily between 00:00 and 01:00, so you can catch up with a quick scroll after waking up. The spacing and sorting are made for reading on a phone.  
+- **Cross-platform coverage**: Get iOS, Android, and Flutter job postings from [104 Job Bank](https://www.104.com.tw/){:target="_blank"}, [1111 Job Bank](https://www.1111.com.tw/){:target="_blank"}, [Cake (CakeResume)](https://www.cake.me/jobs){:target="_blank"}, [LinkedIn Jobs](https://www.linkedin.com/jobs/){:target="_blank"}, and [Yourator](https://www.yourator.co/){:target="_blank"} all in one place.  
+- **Mobile-friendly**: Telegram notifications are reliable and work on both iOS and Android. You can also read them in sync on the desktop version of Telegram.
 
-## Why Do Mobile Developers Need This Telegram Job Notification?
 
-- **Focus on iOS/Android/Flutter Job Openings**
+## How to Join and Use (Works on iOS / Android / Desktop)
 
-- **Fixed Time, Clean and Easy to Read**: Delivered daily between 00:00–01:00, so you can catch up as soon as you wake up; message spacing and sorting are optimized for mobile reading.
+1. Install Telegram: the App Store for iOS, Google Play for Android, or just use the desktop/web version.  
+2. Open the matching link to join the channel:  
+   - [@iosjobstw](https://t.me/iosjobstw){:target="_blank"}: iOS job postings and iOS app engineer job postings.  
+   - [@androidjobstw](https://t.me/androidjobstw){:target="_blank"}: Android job postings and Android Engineer roles only.  
+   - [@flutterjobstw](https://t.me/flutterjobstw){:target="_blank"}: Flutter job postings and cross-platform Flutter Engineer roles only.  
+3. Pin the chat: Long-press (or right-click) the chat in your chat list and choose "Pin" so it doesn't get buried under other groups.  
+4. Set up notifications: Turn on the "daily digest" or at least keep the unread badge, then just scan the list in the morning.  
+5. Build a bookmark folder: When a job catches your eye, save it quickly with Telegram's "Saved Messages" or "forward to your personal notes."  
+6. Sync across devices: You get the alerts on both desktop and phone, so you can fill in your résumé on your computer during the day and check updates on your phone at night.
 
-- **Cross-Platform Integration**: Collect iOS, Android, and Flutter job openings from [104 Job Bank](https://www.104.com.tw/){:target="_blank"}, [1111 Job Bank](https://www.1111.com.tw/){:target="_blank"}, [Cake (CakeResume)](https://www.cake.me/jobs){:target="_blank"}, [LinkedIn Jobs](https://www.linkedin.com/jobs/){:target="_blank"}, and [Yourator](https://www.yourator.co/){:target="_blank"}.
 
-- **Mobile-friendly experience**: Telegram's push notifications are reliable, available on both iOS and Android; you can also sync and view on the desktop version of Telegram.
+## Tips for Using the iOS, Android, and Flutter Job Alerts
 
-## How to Join and Use (Applicable for iOS / Android / Desktop)
+- **Check the salary order first**: Postings are sorted by salary from high to low. Pick the top three to research first, since a company's investment in tech usually shows in its pay.  
+- **Use keywords to confirm the job direction**: When you open the original site, search for keywords like SwiftUI/Swift, Kotlin/Jetpack Compose, or Flutter/BLoC/Riverpod to see if the job fits your tech stack.  
+- **Keep a list of what you applied to**: Mark the links you have applied to with ✅ or bookmark them. This avoids duplicate applications and makes it easier to follow up on replies.  
+- **Check 🆕 regularly**: Focus on the 🆕 postings first so you can apply faster.  
+- **Use Telegram search**: Search by keyword inside the channel to quickly find posts with specific requirements.
 
-1. Install Telegram: iOS version on the App Store, Android version on Google Play, or use the desktop/web version directly.
 
-2. Open the corresponding link to join the Channel:
+## Turn Alerts Into Action: The Best Path From Seeing a Job to Applying
 
-   - [@iosjobstw](https://t.me/iosjobstw){:target="_blank"}: Dedicated to iOS job openings and iOS app engineer positions.
+- **Step 1: Scan the titles quickly**: Check whether the region and platform fit your job search strategy (for example, remote work).  
+- **Step 2: Handle high-salary or 🆕 postings first**: Open the postings with high salaries or the 🆕 mark first, so you apply ahead of others.  
+- **Step 3: Apply with a template**: Prepare three résumé templates for iOS/Android/Flutter, and tweak the tech keywords for each job's requirements.  
+- **Step 4: Record and track**: In your own Notion/spreadsheet, write down the company, job title, salary, application date, and reply status.  
 
-   - [@androidjobstw](https://t.me/androidjobstw){:target="_blank"}: Focused on Android job openings and Android engineer positions.
 
-   - [@flutterjobstw](https://t.me/flutterjobstw){:target="_blank"}: Dedicated to Flutter job openings and cross-platform Flutter engineer positions.
+## FAQ
 
-3. Pin Chat: Long press (or right-click) the chat in the list and select "Pin" to prevent messages from being buried by other groups.
+- **Why are messages kept for only 30 days?** It cuts down on old job postings and protects employers' job information.
+- **Is the information reliable?** Job descriptions and salaries follow the original job posting site. This service does not guarantee nothing is missing or that everything is fully correct, so check again on the original site before you apply.  
+- **Want to report an issue or give feedback?** Leave a message in the [issue report channel](https://t.me/feedbackforjobstw){:target="_blank"}. Before you post, attach the job link and a screenshot to make troubleshooting easier.
 
-4. Notification Settings: It is recommended to enable "Daily Summary" or at least keep the red dot alert, so you can quickly scan the list in the morning.
+## Copyright & Usage Notice
+- This service is for non-profit, public-interest use only. The copyright of all job content belongs to the original job posting site.  
+- ⚠️⚠️⚠️ **We do not accept any job or ad listings, so please don't DM requests to place them. The service will never charge fees or gain any commercial benefit.**
+- For job information, please follow the announcement on the original site. We do not guarantee nothing is missing or that it is correct.  
+- If you are an employer, please post and update your job postings directly on job platforms.
 
-5. Create Favorites: When you find a job you like, quickly save it using Telegram's "Save Message" or "Forward to Personal Notes."
 
-6. Mobile Sync: Both desktop and mobile receive updates, making it easy to fill out resumes on desktop during the day and track updates on mobile at night.
-
-## Tips for Using iOS, Android, Flutter Job Notifications
-
-- **Salary Sorting Priority**: Sorted from highest to lowest salary. Focus on the top three listings first, as a company's investment in technology usually reflects in its pay.
-
-- **Use Keywords to Confirm Job Direction**: When visiting the original site, search for keywords like SwiftUI/Swift, Kotlin/Jetpack Compose, Flutter/BLoC/Riverpod to determine if the job matches your tech stack.
-
-- **Record Submitted Applications**: Mark submitted links with a ✅ or save them to avoid duplicate applications and to easily track responses later.
-
-- **Periodic Check 🆕**: Focus on 🆕 tags first to speed up your application.
-
-- **Make Good Use of Telegram Search**: Use keywords to search within the Channel and quickly find posts with specific criteria.
-
-## How to Make Notifications "Actionable": The Best Path from Viewing to Applying
-
-- **Step 1: Quickly scan the titles**: Determine if the location and platform match your job search strategy (e.g., remote work available).
-
-- **Step 2: Prioritize High Salary or 🆕**: First open job listings marked with high salary or 🆕 to ensure early application.
-
-- **Step 3: Apply Using Templates**: Prepare three resume templates for iOS/Android/Flutter, and adjust technical keywords based on job requirements.
-
-- **Step 4: Record and Track**: Write down the company, job title, salary, application date, and response status in your Notion or spreadsheet.
-
-## Frequently Asked Questions (FAQ)
-
-- **Why are messages only kept for 30 days?** To minimize clutter from outdated job posts and protect company job details.
-
-- **Is the information reliable?** Job descriptions and salaries come from the original posting sites. This service does not guarantee completeness or accuracy; please verify on the original site before applying.
-
-- **Want to report an issue or suggestion?** Leave a message directly in the [Feedback Channel](https://t.me/feedbackforjobstw){:target="_blank"}; please include the job link and screenshots before messaging to help with troubleshooting.
-
-## Copyright and Usage Statement
-
-- This service is for non-profit use only. All job content copyrights belong to the original posting websites.
-
-- ⚠️⚠️⚠️ **No job postings or advertisements accepted. Please do not message for placement requests; this service will never charge fees or receive any commercial benefits.**
-
-- Job-related information is based on the original website announcements and is not guaranteed to be complete or accurate.
-
-- If you are an employer, please post or update job openings directly on the job platforms.
-
-> Spend 5 minutes every morning scrolling through iOS, Android, and Flutter job notifications on Telegram, and you’ve booked yourself a daily “latest top job list.” No need to open multiple job sites one by one—your phone gathers the newest mobile developer openings for you. Wishing you an early offer you love. ㊗️
+> Spending 5 minutes each morning scrolling through the Telegram alerts for iOS, Android, and Flutter jobs is like booking a "fresh list of good jobs" for yourself every day. You no longer need to open each job site one by one. Your phone collects the latest mobile development openings for you. Good luck landing the offer you want soon. ㊗️
 
 ## Buy me a beer
-
 <a href="/contact" target="_blank" rel="noopener" style="display:block;margin:12px 0;text-align:center;align-items:center;justify-content:center;padding:10px 22px;border-radius:999px;text-decoration:none;background:linear-gradient(135deg,#ffd54f,#ffb300);color:#000;font-size:16px;font-weight:700;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.15);cursor:pointer;transition:all .15s ease;width:350px" onmouseover='this.style.background="linear-gradient(135deg,#FFE082,#FFC107)",this.style.transform="translateY(-1px)",this.style.boxShadow="0 6px 14px rgba(0,0,0,0.2)"' onmouseout='this.style.background="linear-gradient(135deg,#FFD54F,#FFB300)",this.style.transform="translateY(0)",this.style.boxShadow="0 4px 10px rgba(0,0,0,0.15)"'>🍺 Buy me a beer on PayPal</a>
 
 > Donations are used to cover maintenance and server costs.

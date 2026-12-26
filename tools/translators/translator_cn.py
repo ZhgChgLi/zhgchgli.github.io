@@ -3,22 +3,29 @@
 Convert zh-tw posts → zh-cn (Simplified Chinese) using OpenCC, a deterministic
 lexical converter. No API key, no network.
 
-Optimization vs. the original script: only processes a post when its zh-cn
-target file does NOT exist yet — never re-translates already-translated posts.
-To force a rebuild for a single post, just delete the target file.
+The body goes through md_segments.py, the same structure-preserving parser the
+en/jp translator uses: every source line is written back exactly where it was,
+and only the text of each block is converted. Code blocks, inline code, HTML
+tags, link URLs and image paths are never touched, so the zh-cn file differs
+from the zh-tw one only in its characters.
+
+Only processes a post when its zh-cn target file does NOT exist yet. Use
+--force (optionally with slugs) to rebuild.
 
 Usage:
     pip install -r tools/translators/requirements.txt
     python tools/translators/translator_cn.py
+    python tools/translators/translator_cn.py --force 0dfba5fca724
 """
+import argparse
 import concurrent.futures
 import os
 import sys
 
 import frontmatter
-import mistune
-from mistune.renderers.markdown import MarkdownRenderer
 from opencc import OpenCC
+
+import md_segments as mds
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC_LANG = "zh-tw"
@@ -27,41 +34,21 @@ SUBDIRS = ["zmediumtomarkdown", "ai"]
 EXTRA_TAG = "simplified-chinese"
 
 
-class Renderer(MarkdownRenderer):
-    """Run OpenCC on every text-bearing block while preserving Markdown structure."""
-
-    def __init__(self, client, *a, **kw):
-        super().__init__(*a, **kw)
-        self.client = client
-
-    def _convert(self, text):
-        return self.client.convert(text)
-
-    def block_quote(self, token, state):
-        return self._convert(super().block_quote(token, state)) + "\n\n"
-
-    def list(self, text, ordered, **attrs):
-        return self._convert(super().list(text, ordered, **attrs)) + "\n\n"
-
-    def block_code(self, code, info=None):
-        # Code blocks pass through unchanged (don't convert source code).
-        return super().block_code(code, info) + "\n\n"
-
-    def block_text(self, token, state):
-        return self._convert(super().block_text(token, state)) + "\n\n"
-
-    def paragraph(self, token, state):
-        return self._convert(super().paragraph(token, state)) + "\n\n"
-
-    def heading(self, token, state):
-        return self._convert(super().heading(token, state)) + "\n\n"
+def convert_body(body, client):
+    items = mds.parse(body, translate_code=False)
+    for seg in mds.segments(items):
+        seg.out = "".join(
+            chunk if protected else client.convert(chunk)
+            for chunk, protected in mds.split_inline_protected(seg.body)
+        )
+    return mds.render(items)
 
 
-def process_file(filename, src_dir, dst_dir):
+def process_file(filename, src_dir, dst_dir, force=False):
     src_path = os.path.join(src_dir, filename)
     dst_path = os.path.join(dst_dir, filename)
 
-    if os.path.exists(dst_path):
+    if os.path.exists(dst_path) and not force:
         print(f"⏭  exists, skip: {filename}")
         return
 
@@ -73,11 +60,9 @@ def process_file(filename, src_dir, dst_dir):
         return
 
     client = OpenCC("t2s")
-    md = mistune.create_markdown(renderer=Renderer(client=client))
 
     print(f"… converting: {filename}")
-    body = md(post.content).replace("|", r"\\|")
-    post.content = body
+    post.content = convert_body(post.content, client)
 
     if post.get("title"):
         post["title"] = client.convert(post["title"])
@@ -96,17 +81,25 @@ def process_file(filename, src_dir, dst_dir):
 
 
 def main():
-    written = 0
-    skipped = 0
+    parser = argparse.ArgumentParser(description="Convert posts zh-tw → zh-cn via OpenCC.")
+    parser.add_argument(
+        "posts", nargs="*",
+        help="Only process posts whose filename contains one of these (e.g. a slug like 0dfba5fca724)",
+    )
+    parser.add_argument("--force", action="store_true", help="Rebuild even if the destination file exists")
+    args = parser.parse_args()
+
     for sub in SUBDIRS:
         src_dir = os.path.join(ROOT, "L10n", "posts", SRC_LANG, sub)
         dst_dir = os.path.join(ROOT, "L10n", "posts", DST_LANG, sub)
         if not os.path.isdir(src_dir):
             continue
-        files = [f for f in os.listdir(src_dir) if f.endswith(".md") or f.endswith(".markdown")]
+        files = sorted(f for f in os.listdir(src_dir) if f.endswith(".md") or f.endswith(".markdown"))
+        if args.posts:
+            files = [f for f in files if any(p in f for p in args.posts)]
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
-            futures = [ex.submit(process_file, f, src_dir, dst_dir) for f in files]
+            futures = [ex.submit(process_file, f, src_dir, dst_dir, args.force) for f in files]
             for fut in concurrent.futures.as_completed(futures):
                 try:
                     fut.result()

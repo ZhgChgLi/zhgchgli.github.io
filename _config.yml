@@ -7,6 +7,7 @@ description: >-
 url: "https://zhgchg.li"
 baseurl: ""
 lang: zh-Hant
+locale: zh_TW   # og:locale (jekyll-seo-tag); BCP-47 `lang` stays for <html lang>
 timezone: Asia/Taipei
 
 # GitHub repo backing the site — used by post layout's "Improve this page"
@@ -33,24 +34,34 @@ i18n:
   languages:
     - code: zh-tw
       iso: zh-Hant
+      og: zh_TW
       label: 繁體中文
       short: 繁中
       url: https://zhgchg.li
     - code: zh-cn
       iso: zh-Hans
+      og: zh_CN
       label: 简体中文
       short: 简中
       url: https://zh-hans.zhgchg.li
     - code: en
       iso: en
+      og: en_US
       label: English
       short: EN
       url: https://en.zhgchg.li
     - code: jp
       iso: ja
+      og: ja_JP
       label: 日本語
       short: 日本語
       url: https://jp.zhgchg.li
+    - code: ko
+      iso: ko
+      og: ko_KR
+      label: 한국어
+      short: 한국어
+      url: https://ko.zhgchg.li
 
 author:
   name: ZhgChgLi

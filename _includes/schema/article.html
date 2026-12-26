@@ -56,6 +56,20 @@
   "articleSection": {{ page.categories | first | jsonify }}{%- endif %}{%- if page.tags.size > 0 %},
   "keywords": {{ page.tags | join: ', ' | jsonify }}{%- endif %},
   "inLanguage": "{{ lang_iso }}"
+  {%- comment -%} zh-tw (first language) is the original; the others are its translations. {%- endcomment -%}
+  {%- assign origin = site.i18n.languages | first -%}
+  {%- if page.translations and page.translations.size > 0 -%}
+  {%- if site.i18n.current == origin.code %},
+  "workTranslation": [
+    {%- assign sep = '' -%}
+    {%- for lng in site.i18n.languages -%}{%- assign tr = page.translations[lng.code] -%}{%- if tr -%}
+    {{ sep }}{ "@type": "BlogPosting", "@id": {{ tr | jsonify }}, "url": {{ tr | jsonify }}, "inLanguage": "{{ lng.iso }}" }{%- assign sep = ',' -%}
+    {%- endif -%}{%- endfor %}
+  ]
+  {%- elsif page.translations[origin.code] %},
+  "translationOfWork": { "@type": "BlogPosting", "@id": {{ page.translations[origin.code] | jsonify }}, "url": {{ page.translations[origin.code] | jsonify }}, "inLanguage": "{{ origin.iso }}" }
+  {%- endif -%}
+  {%- endif %}
 }
 </script>
 {%- endif -%}

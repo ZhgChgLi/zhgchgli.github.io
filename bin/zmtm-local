@@ -9,7 +9,8 @@
 #   MEDIUM_COOKIE_UID, MEDIUM_COOKIE_SID
 #   MEDIUM_HOST, MEDIUM_HOST_SECRET  (optional Cloudflare Worker proxy; without
 #                             it the gem hits medium.com directly and just warns)
-#   OPENAI_API_KEY            (not needed with --no-ai)
+#   OPENAI_API_KEY            (typo/SEO/AIO; not needed with --no-ai)
+#   CLAUDE_API_KEY            (en/jp translation; not needed with --no-ai)
 #
 # If Cloudflare blocks the direct request, medium.com calls fall back to a
 # headless Chrome (needs Google Chrome installed; ZMTM_BROWSER_HEADLESS=0 to
@@ -48,7 +49,7 @@ if [[ -f .env ]]; then
 fi
 
 required=(MEDIUM_COOKIE_UID MEDIUM_COOKIE_SID)
-(( NO_AI )) || required+=(OPENAI_API_KEY)
+(( NO_AI )) || required+=(OPENAI_API_KEY CLAUDE_API_KEY)
 missing=()
 for k in "${required[@]}"; do
   [[ -n "${!k:-}" ]] || missing+=("$k")
@@ -159,21 +160,27 @@ if (( ! NO_AI )); then
   "$PY" tools/translators/seo_maker.py
   "$PY" tools/translators/aio_maker.py
 
-  echo "→ Translating en / jp"
+  echo "→ Translating en / jp / ko"
   "$PY" tools/translators/translator.py en
   "$PY" tools/translators/translator.py jp
+  "$PY" tools/translators/translator.py ko
 fi
 
 echo "→ Converting zh-cn + unifying tags"
 "$PY" tools/translators/translator_cn.py
 ./bin/unify-tags
+# `pin` comes from Medium (pinned stories) and lands only in zh-tw; existing
+# translations are not re-written, so copy it to every language.
+"$PY" tools/translators/sync_pins.py
 
 if (( ! NO_AI )); then
-  echo "→ SEO / AIO metadata (en, jp)"
+  echo "→ SEO / AIO metadata (en, jp, ko)"
   "$PY" tools/translators/seo_maker.py en
   "$PY" tools/translators/seo_maker.py jp
+  "$PY" tools/translators/seo_maker.py ko
   "$PY" tools/translators/aio_maker.py en
   "$PY" tools/translators/aio_maker.py jp
+  "$PY" tools/translators/aio_maker.py ko
 fi
 
 echo "✓ Done. Review with: git status -- L10n assets"

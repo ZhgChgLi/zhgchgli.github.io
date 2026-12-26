@@ -111,10 +111,20 @@ TRANSLATE_PROMPT_JP = (
     "Python で直接 JSON として解析します。"
 )
 
+TRANSLATE_PROMPT_KO = (
+    "당신은 전문 번역가입니다. JSON-LD FAQPage mainEntity 배열(번체 중국어)을 붙여 넣습니다. "
+    "각 `name`과 `acceptedAnswer.text` 값을 자연스럽고 매끄러운 한국어(해요체)로 번역해 주세요. "
+    "JSON 구조, 키 이름, `@type` 값, 배열 순서는 그대로 유지하세요. "
+    "브랜드명·고유명사는 번역하지 말고 검색하기 쉬운 표기와 대소문자를 유지하세요"
+    "(GitHub Actions, GA4, WKWebView, Cache 등). 일본 지명·상호는 한국에서 통용되는 한글 표기로 쓰세요. "
+    "번역한 JSON 배열만 답하고 코드 블록이나 설명은 쓰지 마세요. Python에서 바로 JSON으로 파싱합니다."
+)
+
 LANGS = {
     "zh-tw": {"mode": "generate",  "system_prompt": PROMPT_ZH_TW,        "emit_zh_cn": True},
     "en":    {"mode": "translate", "system_prompt": TRANSLATE_PROMPT_EN, "emit_zh_cn": False},
     "jp":    {"mode": "translate", "system_prompt": TRANSLATE_PROMPT_JP, "emit_zh_cn": False},
+    "ko":    {"mode": "translate", "system_prompt": TRANSLATE_PROMPT_KO, "emit_zh_cn": False},
 }
 
 
@@ -216,7 +226,7 @@ def run_translate(client, cfg, target, results, result_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="AIO 優化工具 (zh-tw / en / jp)")
+    parser = argparse.ArgumentParser(description="AIO 優化工具 (zh-tw / en / jp / ko)")
     parser.add_argument("target", nargs="?", default="zh-tw", choices=list(LANGS),
                         help="目標語系（預設 zh-tw）")
     parser.add_argument("--api-key", help="OpenAI API key (預設讀環境變數 OPENAI_API_KEY)")

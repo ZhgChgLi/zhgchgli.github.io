@@ -1,3 +1,8 @@
+# DISABLED (2026-12-26): GitHub Actions only refreshes stats and rebuilds the
+# site — it must not fetch Medium posts, translate, or commit post content.
+# Run the same pipeline locally with `bin/zmtm-local` instead. GitHub only runs
+# files under .github/workflows/; move this file back there to re-enable it.
+
 name: ZMediumToMarkdown
 on:
   workflow_dispatch:
@@ -129,26 +134,30 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python tools/translators/aio_maker.py
 
-      - name: Translate (en, jp, zh-cn) and unify tags
+      - name: Translate (en, jp, ko, zh-cn) and unify tags
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # translator.py (en/jp) runs on the Claude API.
+          CLAUDE_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
         run: |
           python tools/translators/translator.py en
           python tools/translators/translator.py jp
+          python tools/translators/translator.py ko
           python tools/translators/translator_cn.py
           ./bin/unify-tags
 
-      - name: Generate SEO metadata (en, jp) from translated frontmatter
+      - name: Generate SEO metadata (en, jp, ko) from translated frontmatter
         run: |
           python tools/translators/seo_maker.py en
           python tools/translators/seo_maker.py jp
+          python tools/translators/seo_maker.py ko
 
-      - name: Generate AIO FAQ metadata (en, jp)
+      - name: Generate AIO FAQ metadata (en, jp, ko)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python tools/translators/aio_maker.py en
           python tools/translators/aio_maker.py jp
+          python tools/translators/aio_maker.py ko
 
       - name: Commit and push fetched posts
         run: |

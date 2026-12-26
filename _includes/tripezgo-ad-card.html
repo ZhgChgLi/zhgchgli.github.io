@@ -10,10 +10,12 @@
     <span>{{ t.tripezgo.eyebrow }}</span>
     <span class="rule" aria-hidden="true"></span>
   </div>
+  {%- assign _ad_lang = site.i18n.current -%}
+  {%- unless _ad_lang == 'zh-tw' or _ad_lang == 'zh-cn' or _ad_lang == 'en' or _ad_lang == 'jp' -%}{%- assign _ad_lang = 'en' -%}{%- endunless -%}
   {%- for ad in t.tripezgo.ads %}
   <a class="active-hero" href="{{ t.tripezgo.url }}" target="_blank" rel="noopener"{% unless forloop.first %} hidden{% endunless %}>
     <div class="active-hero-image">
-      <img src="{{ '/assets/images/tripezgo-ads/ad-' | append: forloop.index | append: '-' | append: site.i18n.current | append: '.webp' | relative_url }}" width="1360" height="680" alt="{{ ad.title }}" loading="lazy" decoding="async">
+      <img src="{{ '/assets/images/tripezgo-ads/ad-' | append: forloop.index | append: '-' | append: _ad_lang | append: '.webp' | relative_url }}" width="1360" height="680" alt="{{ ad.title }}" loading="lazy" decoding="async">
     </div>
     <div class="active-hero-body">
       <div class="active-hero-desc">{{ ad.desc }}</div>

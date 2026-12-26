@@ -158,6 +158,7 @@ zh-tw:
     langsite_zh-tw: 繁體中文 · zhgchg.li
     langsite_en: English · en.zhgchg.li
     langsite_jp: 日本語 · jp.zhgchg.li
+    langsite_ko: 한국어 · ko.zhgchg.li
     langsite_zh-cn: 简体中文 · zh-hans.zhgchg.li
     langsite_other: 其他
     devices_h: 裝置別
@@ -185,7 +186,7 @@ zh-tw:
     placement_desc: "版位：文章內容區塊。每篇文章顯示 1–3 次。"
     pricing_terms_h: 共通條款
     pricing_t1: 全部已發佈與未來新文皆刊出
-    pricing_t2: 全語系刊登（zh-tw / en / zh-cn / jp 同步）
+    pricing_t2: 全語系刊登（zh-tw / en / zh-cn / jp / ko 同步）
     pricing_t3: PayPal 線上收款 · 確認後寄送付款連結
     pricing_t4: 贊助刊登性質，恕不接受中途退款、無法保證點擊轉換與瀏覽量
     pricing_t5: 刊登期間將關閉全站 Google AdSense 廣告（含內文穿插與蓋板廣告）
@@ -421,6 +422,7 @@ en:
     langsite_zh-tw: Traditional Chinese · zhgchg.li
     langsite_en: English · en.zhgchg.li
     langsite_jp: Japanese · jp.zhgchg.li
+    langsite_ko: Korean · ko.zhgchg.li
     langsite_zh-cn: Simplified Chinese · zh-hans.zhgchg.li
     langsite_other: Other
     devices_h: Device
@@ -448,7 +450,7 @@ en:
     placement_desc: "Placement: in-article slot. Shown 1–3 times per post."
     pricing_terms_h: Common terms
     pricing_t1: Runs across all published and future articles
-    pricing_t2: All language editions — zh-tw / en / zh-cn / jp
+    pricing_t2: All language editions — zh-tw / en / zh-cn / jp / ko
     pricing_t3: PayPal — invoice sent after confirmation
     pricing_t4: Sponsorship — no mid-term refunds; clicks and views are not guaranteed
     pricing_t5: While your ad runs, all Google AdSense ads are disabled site-wide (including in-article and overlay/anchor ads)
@@ -685,6 +687,7 @@ zh-cn:
     langsite_zh-tw: 繁体中文 · zhgchg.li
     langsite_en: English · en.zhgchg.li
     langsite_jp: 日本語 · jp.zhgchg.li
+    langsite_ko: 한국어 · ko.zhgchg.li
     langsite_zh-cn: 简体中文 · zh-hans.zhgchg.li
     langsite_other: 其他
     devices_h: 设备类型
@@ -712,7 +715,7 @@ zh-cn:
     placement_desc: "版位：文章内容区块。每篇文章显示 1–3 次。"
     pricing_terms_h: 共通条款
     pricing_t1: 全部已发布与未来新文皆刊出
-    pricing_t2: 全语系刊登（zh-tw / en / zh-cn / jp 同步）
+    pricing_t2: 全语系刊登（zh-tw / en / zh-cn / jp / ko 同步）
     pricing_t3: PayPal 在线收款 · 确认后寄送付款链接
     pricing_t4: 赞助刊登性质，恕不接受中途退款、无法保证点击转换与浏览量
     pricing_t5: 刊登期间将关闭全站 Google AdSense 广告（含内文穿插与盖板广告）
@@ -948,6 +951,7 @@ jp:
     langsite_zh-tw: 繁体字中国語 · zhgchg.li
     langsite_en: English · en.zhgchg.li
     langsite_jp: 日本語 · jp.zhgchg.li
+    langsite_ko: 韓国語 · ko.zhgchg.li
     langsite_zh-cn: 簡体字中国語 · zh-hans.zhgchg.li
     langsite_other: その他
     devices_h: デバイス
@@ -975,7 +979,7 @@ jp:
     placement_desc: "掲載位置：記事内コンテンツ枠。1 記事につき 1〜3 回表示。"
     pricing_terms_h: 共通条件
     pricing_t1: 公開済みおよび将来公開する全記事に掲載
-    pricing_t2: 全言語版に掲載（zh-tw / en / zh-cn / jp）
+    pricing_t2: 全言語版に掲載（zh-tw / en / zh-cn / jp / ko）
     pricing_t3: PayPal オンライン決済・確認後に請求書をお送りします
     pricing_t4: スポンサー掲載のため、期間途中の返金はお受けできません。また、クリック数や閲覧数は保証いたしかねます
     pricing_t5: 掲載期間中はサイト全体の Google AdSense 広告（記事内およびオーバーレイ広告を含む）を停止します
@@ -1054,3 +1058,267 @@ jp:
     subtitle: 記事の誤り、ご意見、コラボのご相談など、いつでもメッセージをお送りください。
     cta: お問い合わせ
     rss_cta: RSS で購読
+ko:
+  tripezgo:
+    eyebrow: "제작자의 앱"
+    title: "여행 계획 앱 TripEZGo"
+    subtitle: "이런 여행 일정을 짜는 방식을 iPhone/iPad 앱으로 만들었어요. 일정은 캘린더로, 이동은 타임라인으로 보고, 동행과 함께 편집하며 여행지에서도 그대로 쓸 수 있어요. 가입 없이, 오프라인에서도 사용할 수 있어요."
+    cta: "TripEZGo 보러 가기"
+    url: "https://tripezgo.com/en/"
+    # 遊記分類文章裡取代文章中段廣告的 TripEZGo 廣告（_includes/tripezgo-ad-card.html）；圖在 /assets/images/tripezgo-ads/ad-<n>-<lang>.webp
+    ads:
+      - title: "여행기를 읽었다면, 이제 당신의 여행을"
+        desc: "캘린더로 일정을, 타임라인으로 이동을 정리하고, 동행과 함께 편집해서 여행지까지 가져가세요."
+        cta: "지금 일정 짜기"
+      - title: "이 루트가 마음에 든다면, 나만의 루트를"
+        desc: "하루하루의 일정이 지도 위 루트가 되고, 장소 사이의 이동 시간도 계산해 줘요."
+        cta: "루트 만들어 보기"
+      - title: "다 읽으셨나요? 이제 나의 여행으로"
+        desc: "티켓·예약·할 일을 일정마다 모아 두고, 여행 중에는 잠금 화면에서 다음 목적지를 확인하세요."
+        cta: "지금 일정 짜기"
+  nav:
+    home: 홈
+    list: 글
+    trending: 인기
+    category: 카테고리
+    tag: 태그
+    archive: 아카이브
+    about: 소개
+    contact: 문의
+    ads: 광고 문의
+    search: 검색
+  drawer:
+    navigate_section: 탐색
+  topbar:
+    search_aria: 검색
+    menu_aria: 메뉴
+    theme_aria:
+      auto: "테마 전환 (현재: 자동)"
+      light: "테마 전환 (현재: 라이트)"
+      dark: "테마 전환 (현재: 다크)"
+    theme_title:
+      auto: "테마: 자동 (시스템) — 클릭하면 라이트"
+      light: "테마: 라이트 — 클릭하면 다크"
+      dark: "테마: 다크 — 클릭하면 자동"
+  footer:
+    read_heading: 읽기
+    connect_heading: 연결
+    follow_heading: 링크
+    rss_link: RSS 피드
+    medium_link: Medium
+    links_link: 내 링크 모음
+    all_writing: 전체 글
+    categories: 카테고리
+    tags: 태그
+    archive: 아카이브
+    donate_link: 커피 한 잔 사주기
+    copy_made_with: "© 2018–%Y · ZhgChgLi"
+  home:
+    pinned_ribbon: Pinned
+    pinned_eyebrow: 고정됨
+    pinned_title: 에디터 추천
+    pinned_picks_label: "Editor's picks"
+    featured_eyebrow: Featured
+    trending_eyebrow: 인기
+    read_essay_btn: 글 읽기
+    latest_writing_title: 최신
+    latest_writing_em: 글
+    view_all: 전체 %d개 보기
+    by: by
+    min_read: 분
+  list:
+    eyebrow: The Index
+    h1_main: 전체
+    h1_em: 글.
+    sub_template: "iOS 개발, 오픈소스, 생산성, 그리고 가끔은 여행기까지 — %d편의 글."
+    page_of_n: "%p / %t 페이지"
+    pinned_count: "고정된 글 %d편"
+  categories:
+    eyebrow: 카테고리별 보기
+    h1_count_em: 개의 주제.
+    filter_label: 필터
+    essays_suffix: 편
+    view_all_arrow: 전체 %d편 보기 →
+    in_category_eyebrow: 현재 카테고리
+    n_essays_in: "이 카테고리의 글 %d편"
+  tags:
+    eyebrow: 태그별 보기
+    h1_main: 태그
+    h1_em: 클라우드.
+    sub: 글 사이사이를 잇는 작은 실 — 하나를 골라 당겨 보세요.
+    selected_eyebrow: 선택한 태그
+    n_essays_tagged: "이 태그의 글 %d편"
+  archive:
+    eyebrow: 시간순 아카이브
+    h1_count_em: 년간의 기록.
+    stats_essays: ESSAYS
+    stats_words: WORDS
+    stats_since: SINCE
+    year_eyebrow: 연도별 아카이브
+    year_em: 의 글.
+  search:
+    eyebrow: The Index · 검색
+    h1_main: 아카이브
+    h1_em: 검색.
+    placeholder: 제목, 태그, 카테고리, 본문 검색…
+    popular_label: 인기
+    initial_summary: 검색어를 입력하세요
+    indexing: 인덱스 불러오는 중…
+    results_for: 개의 결과
+    not_found_template: "“%s”와(과) 일치하는 글이 없어요. 다른 키워드로 검색해 보세요."
+  post:
+    by: by
+    min_read: 분
+    views: 조회
+    toc_eyebrow: Table of Contents
+    toc_count: "· %d개 섹션"
+    toc_jump_bottom: 글 끝으로
+    fab_back: 목차로 돌아가기
+    filed_under: 분류
+    improve_title: 이 페이지 개선하기
+    improve_subtitle: GitHub에서 편집
+    medium_origin_title: Medium에도 게시된 글
+    medium_origin_subtitle: 원문 읽기
+    share_title: 이 글 공유하기
+    share_subtitle: 링크 복사 · SNS 공유
+    copy_link: 링크 복사
+    author: 저자
+    follow_on_medium: Medium에서 팔로우
+    followers: Followers
+    comments_h: 댓글
+    comments_em: ""
+    comments_powered: ""
+    related_h: 함께 읽으면 좋은 글
+    ads_inquire: 광고 문의
+    ads_support_note: 개인이 운영하는 무료 콘텐츠예요. 광고를 봐 주시면 사이트 운영에 큰 힘이 돼요.
+    ad_label: "개인이 운영하는 무료 콘텐츠예요, 광고로 응원해 주세요"
+    house_ad_eyebrow: "FOR SPONSORS · 광고주님께"
+    house_ad_title: "이 자리에 브랜드를 소개해 보세요"
+    house_ad_desc: "제 글쓰기를 응원해 주세요 — 이 광고 자리를 후원할 수 있어요."
+    house_ad_cta_primary: "요금표 보기"
+    house_ad_cta_secondary: "이메일 문의"
+    product_ad_cta: "자세히 보기"
+  ads:
+    eyebrow: ZhgChgLi · Sponsorship
+    hero_h1: ZhgChgLi에 광고하기
+    hero_lede: "매일 갱신되는 사이트 트래픽 데이터와 광고 자리 요금표예요."
+    support_note: "광고 게재는 후원이자, 앞으로도 독립적으로 글을 쓸 수 있게 해 주는 힘이에요. 감사합니다."
+    stats_h: 최근 30일 데이터
+    stats_unavailable: 데이터를 일시적으로 불러올 수 없어요. 잠시 후 다시 시도해 주세요.
+    stat_users: 활성 사용자
+    stat_views: 페이지뷰
+    stat_sessions: 세션
+    stat_engagement: 참여율
+    delta_vs_prev: 이전 30일 대비
+    countries_h: 국가별 방문자
+    langsites_h: 언어 사이트별 방문자
+    langsite_zh-tw: 중국어 번체 · zhgchg.li
+    langsite_en: English · en.zhgchg.li
+    langsite_jp: 일본어 · jp.zhgchg.li
+    langsite_ko: 한국어 · ko.zhgchg.li
+    langsite_zh-cn: 중국어 간체 · zh-hans.zhgchg.li
+    langsite_other: 기타
+    devices_h: 기기
+    browsers_h: 브라우저
+    os_h: 운영체제
+    age_h: 연령대
+    gender_h: 성별
+    demographics_na: 데이터 없음
+    demographics_signals_off: 데이터 없음
+    demographics_below_threshold: 데이터 없음
+    gender_male: 남성
+    gender_female: 여성
+    gender_unknown: 알 수 없음
+    top_posts_h: 최근 30일 인기 글
+    views_unit: 회
+    top_queries_h: 최근 30일 인기 검색어
+    top_queries_lede: "독자들이 Google에서 실제로 검색하고 들어온 키워드예요 (출처: Search Console)."
+    queries_unavailable: 검색어 데이터를 일시적으로 불러올 수 없어요.
+    q_query: 검색어
+    q_clicks: 클릭
+    q_impressions: 노출
+    q_ctr: CTR
+    q_position: 평균 순위
+    pricing_h: 요금제
+    placement_desc: "게재 위치: 본문 내 광고 자리. 글 1편당 1–3회 노출."
+    pricing_terms_h: 공통 조건
+    pricing_t1: 이미 공개된 글과 앞으로 공개될 모든 글에 게재
+    pricing_t2: 모든 언어판에 게재 (zh-tw / en / zh-cn / jp / ko)
+    pricing_t3: PayPal 결제 — 확인 후 인보이스를 보내 드려요
+    pricing_t4: 후원 성격의 광고로 기간 중 환불은 불가하며, 클릭 수와 조회 수는 보장하지 않아요
+    pricing_t5: 광고 게재 기간 동안 사이트 전체의 Google AdSense 광고(본문 내 광고 및 오버레이/앵커 광고 포함)를 중단해요
+    plans:
+      - duration: 7일
+        price: "$39 USD"
+      - duration: 30일
+        price: "$99 USD"
+        best: true
+      - duration: 60일
+        price: "$179 USD"
+    contact_h: 문의하기
+    contact_lede: "광고 소재(이미지 / 문구 / 링크 / 기간)를 이메일로 보내 주세요. 확인 후 PayPal 인보이스를 보내 드려요."
+    contact_cta: 이메일 문의
+    paypal_label: PayPal 링크
+    updated_at: 데이터 갱신 시각
+    ai_translation_notice: "이 글은 AI로 번역되었어요. 어색한 부분이 있다면 알려 주세요."
+  trending:
+    eyebrow_week: Issue · Weekly Charts
+    eyebrow_month: Issue · Monthly Charts
+    eyebrow_all: Issue · All-Time Charts
+    h1_week_main: 이번 주
+    h1_week_em: 많이 읽힌 글.
+    h1_month_main: 이번 달
+    h1_month_em: 인기 글.
+    h1_all_main: 역대
+    h1_all_em: 명작.
+    tab_week: 이번 주
+    tab_month: 이번 달
+    tab_all: All time
+    no1_label: No.1 · 1위
+    chart_title: Chart
+    chart_subtitle: 조회수 순 · 매일 갱신
+    views_label_week: 이번 주 조회
+    views_label_month: 이번 달 조회
+    views_label_all: 누적 조회
+    read_essay_btn: 글 읽기
+    empty: 아직 조회 데이터가 충분하지 않아요.
+    editor_note_eyebrow: 에디터 노트
+    editor_note_title_main: "숫자가 전부는 아니지만,"
+    editor_note_title_em: 무엇이 공감을 얻었는지 알려 줘요.
+    editor_note_body: 이 차트는 zhgchg.li의 실제 트래픽 데이터를 바탕으로 매일 밤 갱신돼요. 조용한 명작은 여기 나타나지 않으니, 아카이브도 둘러보세요.
+    more_eyebrow: 더 읽기
+    more_archive: 아카이브 보기
+    more_category: 카테고리 목록
+    more_search: 주제로 검색
+  notfound:
+    issue_label: "Issue No.404 · 절판"
+    h1_main: 이 페이지는
+    h1_em: 찾을 수 없어요.
+    body: 옮겨졌거나 이름이 바뀌었거나, 처음부터 없었던 페이지일지도 몰라요. 교토의 골목길에서 길을 잃은 것처럼 — 찾던 곳은 아니어도, 간직할 만한 무언가를 만날지도 몰라요.
+    back_home: ← 홈
+    search_btn: ⌕ 글 검색
+    archive_btn: 아카이브 보기
+    suggest_h: 여기까지 오셨으니,
+    suggest_em: 다른 글을 읽어 보실래요?
+    all_writing_link: 전체 글 →
+    error_label: Error 404 · 페이지를 찾을 수 없음
+    poetic: 여기에 있지만, 거기에는 없어요.
+    home_arrow: 홈 →
+  lang_switcher:
+    note: 일부 글은 번역되지 않았을 수 있어요
+    suggest: 브라우저 언어가 {lang}(으)로 설정되어 있어요. 전환할까요?
+    dismiss: 닫기
+  copy_btn:
+    copy: Copy
+    copied: Copied
+  donate:
+    eyebrow: 이 글이 도움이 되었나요?
+    title: 커피 한 잔 사주기 ☕
+    subtitle: 독립적으로 쓰고 무료로 공개하는 글이에요. 도움이 되었다면 커피 한 잔으로 응원해 주세요.
+    cta_paypal: PayPal
+  contact:
+    eyebrow: 질문이나 의견이 있나요?
+    title: 편하게 연락 주세요
+    subtitle: 글의 오류, 의견, 협업 제안 등 무엇이든 메시지를 보내 주세요.
+    cta: 문의하기
+    rss_cta: RSS로 구독

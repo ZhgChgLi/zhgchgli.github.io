@@ -1,15 +1,1 @@
-{
-  "source_hash": "36f7224743b16951678c3adfcad387834b9f78a947ef10c5a3aa9c601cd2ff8f",
-  "translations": {
-    "### [2021–01–31] 文章公告：文章編修完成\n\n": "### [2021–01–31] 記事のお知らせ：記事の編集が完了しました",
-    "### [舊]AVPlayer 邊播邊 Cache 實戰\n\n": "### [旧]AVPlayer 再生しながらキャッシュ実践",
-    "**新增內容：** 約 60%\n\n": "**新しい内容：** 約 60%",
-    "**變更內容：** 約 30%\n\n": "**変更内容：** 約 30%",
-    "*[Post](https://zhgchgli.medium.com/avplayer-%E9%82%8A%E6%92%AD%E9%82%8A-cache-%E5%AF%A6%E6%88%B0-ee47f8f1e2d2){:target=\"_blank\"} converted from Medium by [ZMediumToMarkdown](https://github.com/ZhgChgLi/ZMediumToMarkdown){:target=\"_blank\"}.*\n\n": "*[Post](https://zhgchgli.medium.com/avplayer-%E9%82%8A%E6%92%AD%E9%82%8A-cache-%E5%AF%A6%E6%88%B0-ee47f8f1e2d2){:target=\"_blank\"} は [ZMediumToMarkdown](https://github.com/ZhgChgLi/ZMediumToMarkdown){:target=\"_blank\"} によって Medium から変換されました。*",
-    "> [AVPlayer ローカルキャッシュ機能完全ガイドはこちら](../6ce488898003/)\n\n": "> [AVPlayer ローカルキャッシュ機能完全ガイドはこちら](../6ce488898003/)",
-    "[AVPlayer 實踐本地 Cache 功能大全 點我查看](../6ce488898003/)\n\n": "[AVPlayer ローカルキャッシュ機能完全ガイドはこちら](../6ce488898003/)",
-    "在此要先對所有已讀原本文章的朋友深深一鞠躬道歉，因為自己的魯莽沒有徹底研究完成就發表文章；導致部分內容有誤、浪費您寶貴的時間。\n\n": "ここで、以前の記事を読んでくださった皆様に深くお詫び申し上げます。自分の軽率さで十分に調査せずに記事を公開したため、一部内容に誤りがあり、貴重な時間を無駄にしてしまいました。",
-    "摸清 AVPlayer/AVQueuePlayer with AVURLAsset 實作 AVAssetResourceLoaderDelegate 的脈絡\n\n": "AVPlayer/AVQueuePlayer と AVURLAsset を使った AVAssetResourceLoaderDelegate の仕組みを理解する",
-    "目前已從頭把脈絡梳理完成，重新撰寫了篇文章；內含完整專案程式共大家參考，謝謝！\n\n": "現在、全体の流れを整理し直し、記事を書き直しました。完全なプロジェクトコードも含めて皆さんの参考にしてください。よろしくお願いします！"
-  }
-}
+{"brief": {"glossary": {"AVPlayer 實踐本地 Cache 功能大全": "AVPlayerでローカルキャッシュ機能を実装する完全ガイド", "完整專案程式": "完全なプロジェクトコード", "實作": "実装", "實戰": "実践", "已讀原本文章的朋友": "元の記事をお読みくださった皆さま", "文章公告": "記事のお知らせ", "文章編修完成": "記事の改訂が完了しました", "新增內容": "追加内容", "深深一鞠躬道歉": "深くお詫び申し上げます", "脈絡": "仕組みの流れ", "舊": "旧", "變更內容": "変更内容", "邊播邊 Cache": "再生しながらキャッシュ", "魯莽": "軽率"}, "style": "以作者第一人稱撰寫，語氣誠懇謙遜。公告中的道歉與已完成的修訂用過去形／完了形，目前狀況用現在形。使用です・ます調，道歉部分用丁寧な敬語（例：深くお詫び申し上げます）。技術名詞保留英文原文，不加贅述。", "summary": "本文原標題為「AVPlayer 邊播邊 Cache 實戰」，內容為 iOS 開發主題：說明如何讓 AVPlayer／AVQueuePlayer 搭配 AVURLAsset，並實作 AVAssetResourceLoaderDelegate，以達成邊播放邊快取的功能。此篇為舊文，文末附有 2021-01-31 的公告：作者為先前未徹底研究就發表文章、導致部分內容有誤而向讀者致歉，並表示已從頭梳理脈絡、重新撰寫新文章，內含完整專案程式碼供參考。新文章相較舊文變更內容約 30%、新增內容約 60%，並附上新文連結「AVPlayer 實踐本地 Cache 功能大全」。文章本身篇幅很短，主要為公告與導引。"}, "source_hash": "3c2591f822f78be92bb23660ac080526ada1f7e14c7aab65a2d82a1de069b717", "translations": {"**新增內容：** 約 60%": "**追加内容：** 約 60%", "**變更內容：** 約 30%": "**変更内容：** 約 30%", "[AVPlayer 實踐本地 Cache 功能大全 點我查看](:1:)": "[AVPlayerでローカルキャッシュ機能を実装する完全ガイド こちらをご覧ください](:1:)", "\\[2021–01–31\\] 文章公告：文章編修完成": "\\[2021–01–31\\] 記事のお知らせ：記事の改訂が完了しました", "\\[舊\\]AVPlayer 邊播邊 Cache 實戰": "\\[旧\\]AVPlayerで再生しながらキャッシュ実践", "在此要先對所有已讀原本文章的朋友深深一鞠躬道歉，因為自己的魯莽沒有徹底研究完成就發表文章；導致部分內容有誤、浪費您寶貴的時間。": "まず、元の記事をお読みくださった皆さまに、深くお詫び申し上げます。私の軽率さから、十分に調べ切らないまま記事を公開してしまい、一部に誤った内容が含まれ、皆さまの貴重なお時間を無駄にしてしまいました。", "摸清 AVPlayer/AVQueuePlayer with AVURLAsset 實作 AVAssetResourceLoaderDelegate 的脈絡": "AVPlayer/AVQueuePlayer と AVURLAsset を組み合わせて AVAssetResourceLoaderDelegate を実装する際の仕組みの流れを整理しました", "目前已從頭把脈絡梳理完成，重新撰寫了篇文章；內含完整專案程式共大家參考，謝謝！": "現在は仕組みの流れを最初から整理し直し、新しく記事を書き直しました。完全なプロジェクトコードも掲載していますので、ぜひ参考にしてください。ありがとうございます！"}, "version": 2, "content_hash": "8c458e59755669b6ad42b9bae876c679dd0a2ebcb39449f6f03f593ae43db6aa"}

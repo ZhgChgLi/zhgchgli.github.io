@@ -11,16 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       lang:
-        description: "Language code (zh-tw, zh-cn, en, jp)"
+        description: "Language code (zh-tw, zh-cn, en, jp, ko)"
         required: false
         default: ""
-  # Sibling workflows (e.g. ZMediumToMarkdown) push commits with the default
-  # GITHUB_TOKEN, which does NOT fire `on: push` (anti-recursion guard).
-  # Listen for their completion instead.
-  workflow_run:
-    workflows: ["ZMediumToMarkdown"]
-    types: [completed]
-    branches: [main]
   # Daily rebuild at 10:00 Asia/Taipei (UTC+8) = 02:00 UTC.
   schedule:
     - cron: '0 2 * * *'
@@ -40,8 +33,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Skip when the upstream ZMediumToMarkdown run failed/was cancelled.
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - uses: actions/checkout@v4
 

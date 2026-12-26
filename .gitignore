@@ -31,3 +31,4 @@ tools/translators/.venv/
 # Python bytecode from running tools/translators/ locally
 __pycache__/
 .env
+tools/translators/.batch-run/

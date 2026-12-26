@@ -77,7 +77,7 @@
 
 {% comment %} hreflang for cross-domain multi-language SEO.
    Uses each language's `iso` field (BCP-47) for the hreflang attribute,
-   keeping `code` (zh-tw / zh-cn / en / jp) as the internal identifier. {% endcomment %}
+   keeping `code` (zh-tw / zh-cn / en / jp / ko) as the internal identifier. {% endcomment %}
 {% if site.i18n.languages %}
   {% assign clean_path = page.url | replace: 'index.html', '' %}
   {% for lng in site.i18n.languages %}
@@ -93,9 +93,17 @@
       {% assign href = clean_path | prepend: lng.url %}
     {% endif %}
     <link rel="alternate" hreflang="{{ lng.iso | default: lng.code }}" href="{{ href }}">
+    {% if lng.code != site.i18n.current and lng.og %}<meta property="og:locale:alternate" content="{{ lng.og }}">{% endif %}
   {% endfor %}
   {% assign default_lang = site.i18n.languages | first %}
-  <link rel="alternate" hreflang="x-default" href="{{ clean_path | prepend: default_lang.url }}">
+  {% comment %} x-default = the original (zh-tw) page. Translated posts have a
+     different slug there, so use its registered URL, not this page's path. {% endcomment %}
+  {% assign xdef = clean_path | prepend: default_lang.url %}
+  {% if default_lang.code != site.i18n.current and page.translations and page.translations[default_lang.code] %}
+    {% assign xdef = page.translations[default_lang.code] %}
+    {% unless xdef contains '://' %}{% assign xdef = xdef | prepend: default_lang.url %}{% endunless %}
+  {% endif %}
+  <link rel="alternate" hreflang="x-default" href="{{ xdef }}">
 {% endif %}
 
 <link rel="icon" type="image/x-icon" href="{{ '/assets/img/favicons/favicon.ico' | relative_url }}">

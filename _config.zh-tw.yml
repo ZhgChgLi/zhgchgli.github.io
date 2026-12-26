@@ -1,6 +1,7 @@
 # Overlay for the Traditional Chinese site (zh-Hant) — production deployment.
 # Identical to base config defaults; kept for symmetry and explicit invocation.
 lang: zh-Hant
+locale: zh_TW
 url: https://zhgchg.li
 
 i18n:

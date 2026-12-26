@@ -1,5 +1,5 @@
 openai>=1.40
+anthropic>=2.25
 python-frontmatter>=1.1
-mistune>=3.0
 opencc-python-reimplemented>=0.1.7
 pillow>=11.0

@@ -94,15 +94,27 @@ PROMPT_JP = (
     "上記の要件を厳守してください。"
 )
 
+PROMPT_KO = (
+    "당신은 SEO 콘텐츠 전문가입니다. 글을 붙여 넣으면 가장 좋은 SEO 제목과 설명을 만들어 주세요. "
+    "제목: 25~40자. 핵심 키워드를 앞에 두고 반각 「 : | — 」로 깔끔하게 구분해 주세요. "
+    "설명: 80~120자. 군더더기 없이 독자 관점에서 '대상 독자 + 문제 + 해결책 + 결과'를 한 문장으로 전해 주세요. "
+    "'이 글에서는' 같은 상투적인 시작은 피해 주세요. 제목에 연도를 넣지 마세요. "
+    "브랜드명·고유명사는 GitHub Actions, GA4, WKWebView, Cache처럼 검색하기 쉬운 표기와 대소문자를 그대로 유지하세요. "
+    "한국어로 답하고, 콘텐츠 팜 같은 표현은 피해 주세요. "
+    "{\"title\":\"\",\"description\":\"\"} JSON 형식으로만 답하고 코드 블록은 쓰지 마세요. "
+    "위 규칙을 엄격히 지켜 주세요."
+)
+
 LANGS = {
     "zh-tw": {"src_lang": "zh-tw", "system_prompt": PROMPT_ZH_TW, "emit_zh_cn": True,  "from_frontmatter": False},
     "en":    {"src_lang": "en",    "system_prompt": PROMPT_EN,    "emit_zh_cn": False, "from_frontmatter": True},
     "jp":    {"src_lang": "jp",    "system_prompt": PROMPT_JP,    "emit_zh_cn": False, "from_frontmatter": True},
+    "ko":    {"src_lang": "ko",    "system_prompt": PROMPT_KO,    "emit_zh_cn": False, "from_frontmatter": True},
 }
 
 
 def main():
-    parser = argparse.ArgumentParser(description="SEO 優化工具 (zh-tw / en / jp)")
+    parser = argparse.ArgumentParser(description="SEO 優化工具 (zh-tw / en / jp / ko)")
     parser.add_argument("target", nargs="?", default="zh-tw", choices=list(LANGS),
                         help="目標語系（預設 zh-tw）")
     parser.add_argument("--api-key", help="OpenAI API key (預設讀環境變數 OPENAI_API_KEY)")

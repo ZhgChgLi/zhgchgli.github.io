@@ -155,11 +155,11 @@ layout: default
     {%- assign _has_kkday_products = true -%}
   {%- endif -%}
   {% endcomment -%}
-  {%- comment %} 「遊記」分類（四語分類名不同，日文有兩種寫法）：文章中段的廣告全部換成 TripEZGo 廣告卡，
+  {%- comment %} 「遊記」分類（各語言分類名不同，日文有兩種寫法）：文章中段的廣告全部換成 TripEZGo 廣告卡，
      不論作者、不論有沒有贊助檔期（使用者 2026-10-25）。 {% endcomment -%}
   {%- assign _is_journal = false -%}
   {%- for _c in page.categories -%}
-    {%- if _c == 'Z 度旅行遊記' or _c == 'Travel Journals' or _c == 'Z 度旅行記' or _c == 'Z度旅行記' -%}{%- assign _is_journal = true -%}{%- endif -%}
+    {%- if _c == 'Z 度旅行遊記' or _c == 'Travel Journals' or _c == 'Z 度旅行記' or _c == 'Z度旅行記' or _c == 'Z도 여행기' -%}{%- assign _is_journal = true -%}{%- endif -%}
   {%- endfor -%}
   {%- assign _tripezgo_ads = false -%}
   {%- if _is_journal and t.tripezgo.ads -%}{%- assign _tripezgo_ads = true -%}{%- endif -%}

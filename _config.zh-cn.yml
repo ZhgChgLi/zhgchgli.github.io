@@ -1,5 +1,6 @@
 # Overlay for the Simplified Chinese site (zh-Hans).
 lang: zh-Hans
+locale: zh_CN
 url: https://zh-hans.zhgchg.li
 
 i18n:

@@ -11,8 +11,8 @@ that re-builds against the master.
 │  → zhgchg.li      (zh-tw, default)                         │
 │                                                            │
 │  • _layouts/, _includes/, _plugins/, _data/, assets/       │  ← single source of truth
-│  • _config.yml + _config.{zh-tw,zh-cn,en,jp}.yml          │
-│  • L10n/posts/{zh-tw,zh-cn,en,jp}/                        │  ← all translations live here
+│  • _config.yml + _config.{zh-tw,zh-cn,en,jp,ko}.yml       │
+│  • L10n/posts/{zh-tw,zh-cn,en,jp,ko}/                     │  ← all translations live here
 │  • bin/lang, bin/unify-tags                                │
 │  • .github/workflows/pages.yml      ← deploys zh-tw       │
 └─────┬──────────────────────────────────────────────────────┘
@@ -63,7 +63,7 @@ against the new commit automatically. To enable:
    repository variable**:
    - `SHELL_REPOS` (Variable, JSON array):
      ```json
-     ["ZhgChgLi/zhgchgli-en.github.io", "ZhgChgLi/zhgchgli-cn.github.io", "ZhgChgLi/zhgchgli-jp.github.io"]
+     ["ZhgChgLi/zhgchgli-en.github.io", "ZhgChgLi/zhgchgli-cn.github.io", "ZhgChgLi/zhgchgli-jp.github.io", "ZhgChgLi/zhgchgli-ko.github.io"]
      ```
 2. Create a fine-grained PAT (Settings → Developer settings → Personal access
    tokens → Fine-grained):

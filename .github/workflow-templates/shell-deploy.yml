@@ -1,6 +1,6 @@
 name: Build & Deploy <DEPLOY_LANG> shell from master
 
-# This is a template for the *shell* repos (en / zh-cn / jp). Each shell repo
+# This is a template for the *shell* repos (en / zh-cn / jp / ko). Each shell repo
 # only contains this workflow file; all theme files, posts and plugins live
 # in the master repo (defaults below). The workflow:
 #   1. Checks out the master repo
@@ -25,7 +25,7 @@ on:
     types: [master-updated]
 
 env:
-  DEPLOY_LANG: en             # ← change this per shell repo (en / zh-cn / jp)
+  DEPLOY_LANG: en             # ← change this per shell repo (en / zh-cn / jp / ko)
   MASTER_REPO: ZhgChgLi/zhgchgli.github.io
   MASTER_REF:  main
 

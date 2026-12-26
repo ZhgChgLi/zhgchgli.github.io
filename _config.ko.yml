@@ -1,0 +1,15 @@
+# Overlay for the Korean site.
+lang: ko
+locale: ko_KR
+url: https://ko.zhgchg.li
+
+i18n:
+  current: ko
+
+title: "ZhgChgLi 테크 & 트래블"
+description: >-
+  iOS 개발, 자동화, 오픈 소스, 그리고 여행 기록.
+  대만의 iOS / 웹 개발자가 쓰는 블로그예요.
+
+giscus:
+  lang: ko
