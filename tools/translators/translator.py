@@ -850,16 +850,35 @@ def process_file(filename, src_dir, dst_dir, profile, api_key, target, sub, forc
     # The brief (summary + style + glossary) is reused while the source is
     # unchanged so re-runs keep the same terminology.
     brief = cache.get("brief") if cache.get("source_hash") == src_hash else None
+
+    # The translated title and first category are the post's URL on that
+    # language's site. Updating an existing translation (source edited on
+    # Medium, or --force) must not move it: keep its title, description,
+    # categories and tags unless the zh-tw title / description changed.
+    # --no-cache is the full re-translation and regenerates them.
+    meta_hash = hashlib.sha256(
+        json.dumps([post.get("title", ""), post.get("description", "")], ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    existing = None
+    if use_cache and os.path.exists(dst_path) and cache.get("meta_hash") in (None, meta_hash):
+        try:
+            existing = frontmatter.load(dst_path)
+        except Exception:
+            existing = None
+        if existing is not None and not existing.get("title"):
+            existing = None
     try:
         # The brief and taxonomy are independent; the body and SEO need the brief.
         brief, (cats, tags) = gather(
             (lambda: brief) if brief else (lambda: make_brief(client, post, profile)),
-            lambda: translate_taxonomy(client, post, profile),
+            (lambda: (existing.get("categories") or [], existing.get("tags") or [])) if existing
+            else (lambda: translate_taxonomy(client, post, profile)),
         )
         translator = BodyTranslator(client, profile, brief, post.content, old_translations, log)
         (sent, batches), seo = gather(
             lambda: translator.run(segs),
-            lambda: translate_seo(client, post, profile, brief),
+            (lambda: {"title": existing.get("title"), "description": existing.get("description")}) if existing
+            else (lambda: translate_seo(client, post, profile, brief)),
         )
     except Pending:
         return "pending"
@@ -875,7 +894,7 @@ def process_file(filename, src_dir, dst_dir, profile, api_key, target, sub, forc
     with open(dst_path, "w", encoding="utf-8") as f:
         f.write(frontmatter.dumps(post))
 
-    if post["title"] and post["description"]:
+    if post["title"] and post["description"] and existing is None:
         if not OUT_ROOT:
             with SEO_LOCK:
                 sync_seo_entry(target, filename, post["title"], post["description"])
@@ -886,6 +905,7 @@ def process_file(filename, src_dir, dst_dir, profile, api_key, target, sub, forc
             "version": CACHE_VERSION,
             "source_hash": src_hash,
             "content_hash": content_hash,
+            "meta_hash": meta_hash,
             "brief": brief,
             "translations": translator.new,
         },

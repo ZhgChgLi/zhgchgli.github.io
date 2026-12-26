@@ -32,3 +32,4 @@ tools/translators/.venv/
 __pycache__/
 .env
 tools/translators/.batch-run/
+tools/translators/.review-run/
